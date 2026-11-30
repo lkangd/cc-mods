@@ -713,7 +713,14 @@ async function locate($: EngineInterface, cwd: string): Promise<void> {
 }
 
 function openPane($: EngineInterface, focus?: true) {
-  return $.ui.open({ id: PANE_ID, title: PANE_TITLE, columns: PANE_COLUMNS, ...(focus === undefined ? {} : { focus }) })
+  const pane = {
+    id: PANE_ID,
+    title: PANE_TITLE,
+    columns: PANE_COLUMNS,
+    backgroundColor: 'transparent',
+    ...(focus === undefined ? {} : { focus }),
+  } as const
+  return $.ui.open(pane)
 }
 
 /* The band's ✕ hides it here and in every later session, saying how to
