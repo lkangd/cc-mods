@@ -779,7 +779,14 @@ export function register(on: Parameters<Register>[0]): void {
 
   on('command.run', { command: 'chat-interpreter' }, async ($) => {
     await refreshSettings($, state)
-    await $.ui.open({ id: PANE_ID, title: words(state).title, focus: true, closeOnEscape: true })
+    const pane = {
+      id: PANE_ID,
+      title: words(state).title,
+      focus: true,
+      closeOnEscape: true,
+      backgroundColor: 'transparent',
+    } as const
+    await $.ui.open(pane)
     return {}
   })
 
